@@ -1,0 +1,32 @@
+.App {
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.grid {
+  display : grid;
+  padding: 1.2rem;
+  height: 0vh;
+  gap: 1px;
+}
+
+.cell {
+  width: 32px;
+  height: 3vh;
+  padding-bottom: 100%;
+  text-align: center;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  background: transparent;
+  border-radius: 5px;
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  /* align-items: center; */
+}
