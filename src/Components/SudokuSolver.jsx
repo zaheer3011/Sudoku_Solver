@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { toast } from "react-toastify"
 
 const DisplayBtn = ({ value, onClick, isDisabled }) => {
     return (
@@ -22,6 +23,26 @@ const SudokuSolver = () => {
 
     const [order, setOrder] = useState(config.flat());
 
+    const isValidNumber = (row, col, value) => {
+
+        for(let i=0; i<9; i++) {
+            if(config[row][i] == value)
+                return false;
+
+            if(config[i][col] == value)
+                return false;
+
+            let subRow = Math.floor(3 * (row / 3) + i / 3);
+            let subCol = Math.floor(3 * (col / 3) + i % 3)
+
+            if(config[subRow][subCol] == value)
+                return false;
+        }
+
+        return true;
+        
+    }
+
     const handleOnClick = (index, value) => {
 
         console.log({index, value})
@@ -32,11 +53,21 @@ const SudokuSolver = () => {
         const newNumb = Number(input);
         
         if(newNumb >= 0 && newNumb <= 9) {
-            setOrder((prev) => {
-                const updated = [...prev];
-                updated[index] = newNumb;
-                return updated;
-            })
+
+            console.log(index)
+
+            if(isValidNumber(Math.floor(index / 9), index % 9, newNumb)) {
+                setOrder((prev) => {
+                    const updated = [...prev];
+                    updated[index] = newNumb;
+                    return updated;
+            }   )
+            }
+
+            else {
+                toast.warn("Try other numbers")
+            }
+
         }
     }
 
